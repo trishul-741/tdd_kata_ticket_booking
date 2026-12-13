@@ -6,18 +6,10 @@
  * update checks only the fields it receives.
  */
 const { ValidationError } = require('../errors');
+const { isBlank, toNumber, throwIfErrors, parseId } = require('./helpers');
 
 const CATEGORIES = Object.freeze(['concert', 'conference', 'sports', 'theatre']);
 const CODE_PATTERN = /^[A-Z0-9][A-Z0-9_-]{1,49}$/;
-
-const isBlank = (v) => v === undefined || v === null || (typeof v === 'string' && v.trim() === '');
-
-/** Parses numbers that may arrive as JSON numbers or numeric strings. */
-function toNumber(value) {
-  if (typeof value === 'number') return value;
-  if (typeof value === 'string' && value.trim() !== '') return Number(value);
-  return NaN;
-}
 
 function requiredText(label, maxLength) {
   return (raw) => {
@@ -82,9 +74,7 @@ function applyRules(input, fields) {
     if (error) errors[field] = error;
     else result[field] = value;
   }
-  if (Object.keys(errors).length > 0) {
-    throw new ValidationError('Validation failed', errors);
-  }
+  throwIfErrors(errors);
   return result;
 }
 
@@ -143,24 +133,12 @@ function validateSearchQuery(query = {}) {
     errors.maxPrice = '"maxPrice" must be greater than or equal to "minPrice"';
   }
 
-  if (Object.keys(errors).length > 0) {
-    throw new ValidationError('Invalid search filters', errors);
-  }
+  throwIfErrors(errors, 'Invalid search filters');
   return filters;
-}
-
-/** Parses a route id parameter, which must be a positive integer. */
-function parseId(raw, label = 'id') {
-  const id = Number(raw);
-  if (!/^\d+$/.test(String(raw)) || !Number.isSafeInteger(id) || id < 1) {
-    throw new ValidationError(`${label} must be a positive whole number`);
-  }
-  return id;
 }
 
 module.exports = {
   CATEGORIES,
-  toNumber,
   validateEventCreate,
   validateEventUpdate,
   validateSearchQuery,

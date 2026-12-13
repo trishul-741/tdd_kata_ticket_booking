@@ -11,7 +11,7 @@ const {
   ForbiddenError,
   ConflictError,
 } = require('../errors');
-const { parseId } = require('../validation/eventValidator');
+const { parseId } = require('../validation/helpers');
 const { validateTicketCount } = require('../validation/bookingValidator');
 
 /** True once the event's start time has been reached. */

@@ -4,9 +4,9 @@
 const bcrypt = require('bcryptjs');
 const { ConflictError, AuthenticationError } = require('../errors');
 const { validateRegistration, validateLogin } = require('../validation/authValidator');
+const { PG_UNIQUE_VIOLATION } = require('../db/errorCodes');
 
 const BCRYPT_ROUNDS = 10;
-const UNIQUE_VIOLATION = '23505';
 
 /** Public view of a user: never includes the password hash. */
 const toPublicUser = ({ id, name, email, role }) => ({ id, name, email, role });
@@ -24,7 +24,7 @@ function createAuthService({ userRepository, tokenService }) {
         const user = await userRepository.create({ name, email, passwordHash });
         return authResult(user);
       } catch (err) {
-        if (err.code === UNIQUE_VIOLATION) {
+        if (err.code === PG_UNIQUE_VIOLATION) {
           throw new ConflictError('This email is already registered');
         }
         throw err;

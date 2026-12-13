@@ -3,18 +3,10 @@
  * Each validator returns a clean, normalised object or throws a
  * ValidationError whose `details` maps field name -> message.
  */
-const { ValidationError } = require('../errors');
+const { asTrimmedString, throwIfErrors } = require('./helpers');
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 8;
-
-const asTrimmedString = (value) => (typeof value === 'string' ? value.trim() : '');
-
-function throwIfErrors(errors) {
-  if (Object.keys(errors).length > 0) {
-    throw new ValidationError('Validation failed', errors);
-  }
-}
 
 function validateRegistration(body = {}) {
   const input = body || {};

@@ -2,7 +2,7 @@
  * Validation for booking-related payloads.
  */
 const { ValidationError } = require('../errors');
-const { toNumber } = require('./eventValidator');
+const { toNumber } = require('./helpers');
 
 /** Returns `value` as a whole number >= 1, or throws with `message`. */
 function positiveWholeNumber(value, message) {
