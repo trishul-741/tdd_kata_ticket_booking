@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+/* Design tokens: cool fog page, navy ink, ticket-white surfaces, signal red action. */
+@theme {
+  --color-fog: #eef1f6;
+  --color-ink: #1b2440;
+  --color-ink-soft: #4a5573;
+  --color-line: #d5dbe6;
+  --color-ticket: #ffffff;
+  --color-signal: #e0245e;
+  --color-signal-dark: #b81a4a;
+
+  /* One stub colour per event category. */
+  --color-concert: #6d28d9;
+  --color-conference: #0e7490;
+  --color-sports: #15803d;
+  --color-theatre: #b45309;
+
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-fog font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * Perforated tear line between a ticket's stub and its body:
+   * a dotted rule with a half-circle notch punched out at top and bottom.
+   */
+  .perforation {
+    position: relative;
+    border-left: 2px dashed var(--color-line);
+  }
+  .perforation::before,
+  .perforation::after {
+    content: '';
+    position: absolute;
+    left: -11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: var(--color-fog);
+  }
+  .perforation::before {
+    top: -11px;
+  }
+  .perforation::after {
+    bottom: -11px;
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60
+      focus:border-ink focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-ink/15;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors
+      disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply btn bg-signal text-white hover:bg-signal-dark;
+  }
+  .btn-quiet {
+    @apply btn border border-line bg-white text-ink hover:border-ink;
+  }
+  .btn-danger {
+    @apply btn border border-signal/40 bg-white text-signal-dark hover:bg-signal hover:text-white;
+  }
+}
