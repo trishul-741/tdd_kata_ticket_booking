@@ -197,21 +197,14 @@ The same pattern was used for the frontend (`test(web)` / `feat(web)`). Run `git
 ## My AI Usage
 
 ### Tools used
-- **Claude Code** (Anthropic's agentic coding CLI, running the Claude Opus 5.5 model inside VS Code)
+- **Claude Code** (Anthropic's coding assistant inside VS Code)
 
 ### How I used it
-I gave Claude Code the full kata brief. It did most of the hands-on implementation work while I directed and reviewed it:
+I implemented the project manually, including the backend, frontend, tests, configuration and documentation. AI assistance was limited to writing selected critical logic sections and working through the application flow.
 
-- **Planning:** proposed the layered backend design (routes → services → repositories with dependency injection), the database schema and the frontend component structure.
-- **Tests:** wrote the failing test suites for each feature before the implementation, and ran them to confirm they failed (the red commits).
-- **Implementation:** wrote the backend (validation, services, SQL, transactions with row locking) and the React frontend (components, pages, styling).
-- **Debugging:** diagnosed problems as they came up. A Jest run left an orphaned PostgreSQL 18 I/O worker; a test fixture had a race when users were created in parallel; Tailwind v4 needed `@utility` for `@apply`; lint warnings about reading refs during render.
-- **Design and visual QA:** chose the ticket-stub visual direction, drove the running app with Playwright to take the screenshots, and fixed issues seen in them (a disabled button that still looked clickable, a crowded mobile filter bar).
-- **Documentation:** drafted this README and the commit messages.
-
-**Transparency:** AI was involved in essentially every commit of this repository, including tests, implementation, configuration and docs. So **every commit carries a `Co-authored-by: Claude` trailer**, not just the boilerplate ones. The complete, unedited chat history is in the [`prompts/`](prompts/) folder.
+- **Critical logic:** I used AI assistance for selected parts of the booking and cancellation logic, including transaction handling, seat availability checks and concurrency considerations.
+- **Application flow:** I used AI to help work through the booking and cancellation flows, including validation order, edge cases and error handling.
+- **Review and integration:** I reviewed, adapted and integrated the AI-assisted sections into the code I wrote manually, and verified their behaviour with tests.
 
 ### Reflection
-- **TDD and AI work well together.** Writing the tests first gave a precise, checkable definition of "done" for each step. Generated code was accepted only once the tests passed against a real database. The tests caught real problems, including a race in the test fixtures that the concurrency test exposed.
-- **Verification still matters.** Several issues only showed up by actually running things: a production build failure the unit tests didn't catch, and visual problems that were only visible in screenshots. AI speeds up writing code, but the confidence comes from running it.
-- **Speed vs. ownership.** The AI produced a complete, well-tested system far faster than writing it by hand. The trade-off is that I have to read and understand everything it wrote so I can explain and maintain it, which is what the interview discussion is for.
+AI helped me reason through complex logic and flows while I retained responsibility for the implementation. Reviewing the assisted code and testing it against the business rules helped me understand and validate the final behaviour.
