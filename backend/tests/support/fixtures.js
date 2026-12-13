@@ -57,4 +57,28 @@ async function insertEvent(pool, overrides = {}) {
   return { ...e, id: rows[0].id };
 }
 
-module.exports = { daysFromNow, createUser, createAdmin, eventPayload, insertEvent };
+/** Inserts a booking directly (bypassing business rules) and returns its id. */
+async function insertBooking(pool, { userId, eventId, tickets = 1, totalPrice = 10, status = 'confirmed' }) {
+  const { rows } = await pool.query(
+    `INSERT INTO bookings (user_id, event_id, tickets, total_price, status)
+     VALUES ($1, $2, $3, $4, $5) RETURNING id`,
+    [userId, eventId, tickets, totalPrice, status],
+  );
+  return rows[0].id;
+}
+
+/** Reads the current seats_available of an event. */
+async function seatsOf(pool, eventId) {
+  const { rows } = await pool.query('SELECT seats_available FROM events WHERE id = $1', [eventId]);
+  return rows[0].seats_available;
+}
+
+module.exports = {
+  daysFromNow,
+  createUser,
+  createAdmin,
+  eventPayload,
+  insertEvent,
+  insertBooking,
+  seatsOf,
+};
