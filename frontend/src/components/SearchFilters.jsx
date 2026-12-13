@@ -31,6 +31,8 @@ function rangeProblem(form) {
 export default function SearchFilters({ onSearch }) {
   const [form, setForm] = useState(EMPTY);
   const [problem, setProblem] = useState('');
+  // On small screens the date and price filters fold away until asked for.
+  const [showMore, setShowMore] = useState(false);
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
   function handleSubmit(e) {
@@ -66,10 +68,12 @@ export default function SearchFilters({ onSearch }) {
             </option>
           ))}
         </Field>
-        <Field label="From" type="date" value={form.from} onChange={set('from')} />
-        <Field label="To" type="date" value={form.to} onChange={set('to')} />
-        <Field label="Min price" type="number" min="0" inputMode="decimal" placeholder="₹" value={form.minPrice} onChange={set('minPrice')} />
-        <Field label="Max price" type="number" min="0" inputMode="decimal" placeholder="₹" value={form.maxPrice} onChange={set('maxPrice')} />
+        <div className={showMore ? 'contents' : 'hidden sm:contents'}>
+          <Field label="From" type="date" value={form.from} onChange={set('from')} />
+          <Field label="To" type="date" value={form.to} onChange={set('to')} />
+          <Field label="Min price" type="number" min="0" inputMode="decimal" placeholder="₹" value={form.minPrice} onChange={set('minPrice')} />
+          <Field label="Max price" type="number" min="0" inputMode="decimal" placeholder="₹" value={form.maxPrice} onChange={set('maxPrice')} />
+        </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-end gap-3">
@@ -78,6 +82,14 @@ export default function SearchFilters({ onSearch }) {
             {problem}
           </p>
         )}
+        <button
+          type="button"
+          className="mr-auto text-sm font-semibold underline underline-offset-4 sm:hidden"
+          aria-expanded={showMore}
+          onClick={() => setShowMore((v) => !v)}
+        >
+          {showMore ? 'Fewer filters' : 'Dates and prices'}
+        </button>
         <button type="button" className="btn-quiet" onClick={handleClear}>
           Clear filters
         </button>

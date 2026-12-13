@@ -48,7 +48,7 @@ export default function EventTicket({ event, onBook, isAdmin = false, onEdit, on
 
         {isAdmin && (
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-3 text-sm">
-            <span className="text-ink-soft">{event.code}</span>
+            <span className="w-full text-ink-soft sm:w-auto">{event.code}</span>
             <AdminAction label={`Edit ${event.name}`} onClick={() => onEdit(event)}>
               Edit
             </AdminAction>
