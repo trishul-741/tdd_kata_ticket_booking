@@ -101,6 +101,54 @@ function validateEventUpdate(body) {
   return applyRules(input, provided);
 }
 
+/**
+ * Validates GET /api/events/search query parameters.
+ * Blank parameters are ignored; returns only the filters that were given.
+ */
+function validateSearchQuery(query = {}) {
+  const filters = {};
+  const errors = {};
+  const present = (key) => !isBlank(query[key]);
+
+  for (const key of ['name', 'venue']) {
+    if (present(key)) filters[key] = String(query[key]).trim();
+  }
+
+  if (present('category')) {
+    const { value, error } = FIELD_RULES.category(query.category);
+    if (error) errors.category = error;
+    else filters.category = value;
+  }
+
+  for (const key of ['from', 'to']) {
+    if (present(key)) {
+      const date = new Date(query[key]);
+      if (Number.isNaN(date.getTime())) errors[key] = `"${key}" must be a valid date`;
+      else filters[key] = date;
+    }
+  }
+
+  for (const key of ['minPrice', 'maxPrice']) {
+    if (present(key)) {
+      const price = toNumber(query[key]);
+      if (!Number.isFinite(price) || price < 0) errors[key] = `"${key}" must be a number of at least 0`;
+      else filters[key] = price;
+    }
+  }
+
+  if (filters.from && filters.to && filters.from > filters.to) {
+    errors.to = '"to" must be on or after "from"';
+  }
+  if (filters.minPrice !== undefined && filters.maxPrice !== undefined && filters.minPrice > filters.maxPrice) {
+    errors.maxPrice = '"maxPrice" must be greater than or equal to "minPrice"';
+  }
+
+  if (Object.keys(errors).length > 0) {
+    throw new ValidationError('Invalid search filters', errors);
+  }
+  return filters;
+}
+
 /** Parses a route id parameter, which must be a positive integer. */
 function parseId(raw, label = 'id') {
   const id = Number(raw);
@@ -115,5 +163,6 @@ module.exports = {
   toNumber,
   validateEventCreate,
   validateEventUpdate,
+  validateSearchQuery,
   parseId,
 };

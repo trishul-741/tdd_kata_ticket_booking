@@ -10,6 +10,10 @@ function createEventRouter({ eventService, authenticate }) {
     res.json(await eventService.listUpcomingEvents());
   });
 
+  router.get('/search', async (req, res) => {
+    res.json(await eventService.searchEvents(req.query));
+  });
+
   router.post('/', requireAdmin, async (req, res) => {
     res.status(201).json(await eventService.createEvent(req.body));
   });

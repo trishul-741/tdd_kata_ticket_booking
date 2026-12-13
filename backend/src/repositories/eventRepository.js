@@ -17,6 +17,9 @@ const toEvent = (row) =>
     seatsAvailable: row.seats_available,
   };
 
+/** Escapes LIKE wildcards so user input is matched literally. */
+const escapeLike = (text) => text.replace(/[\\%_]/g, (ch) => `\\${ch}`);
+
 /** API field name -> column name, used to build UPDATE statements safely. */
 const COLUMNS = {
   code: 'code',
@@ -48,9 +51,33 @@ function createEventRepository(pool) {
       return toEvent(rows[0]);
     },
 
-    async findUpcoming() {
+    findUpcoming() {
+      return this.search({});
+    },
+
+    /**
+     * Upcoming events matching every given filter (all optional):
+     * name/venue (partial, case-insensitive), category, from/to, minPrice/maxPrice.
+     */
+    async search(filters) {
+      const conditions = ['date_time > NOW()'];
+      const params = [];
+      const addCondition = (sqlWithPlaceholder, value) => {
+        params.push(value);
+        conditions.push(sqlWithPlaceholder.replace('?', `$${params.length}`));
+      };
+
+      if (filters.name) addCondition("name ILIKE ? ESCAPE '\\'", `%${escapeLike(filters.name)}%`);
+      if (filters.venue) addCondition("venue ILIKE ? ESCAPE '\\'", `%${escapeLike(filters.venue)}%`);
+      if (filters.category) addCondition('category = ?', filters.category);
+      if (filters.from) addCondition('date_time >= ?', filters.from);
+      if (filters.to) addCondition('date_time <= ?', filters.to);
+      if (filters.minPrice !== undefined) addCondition('ticket_price >= ?', filters.minPrice);
+      if (filters.maxPrice !== undefined) addCondition('ticket_price <= ?', filters.maxPrice);
+
       const { rows } = await pool.query(
-        'SELECT * FROM events WHERE date_time > NOW() ORDER BY date_time ASC, id ASC',
+        `SELECT * FROM events WHERE ${conditions.join(' AND ')} ORDER BY date_time ASC, id ASC`,
+        params,
       );
       return rows.map(toEvent);
     },

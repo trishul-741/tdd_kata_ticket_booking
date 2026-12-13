@@ -5,6 +5,7 @@ const { ConflictError, NotFoundError } = require('../errors');
 const {
   validateEventCreate,
   validateEventUpdate,
+  validateSearchQuery,
   parseId,
 } = require('../validation/eventValidator');
 
@@ -31,6 +32,10 @@ function createEventService({ eventRepository }) {
 
     listUpcomingEvents() {
       return eventRepository.findUpcoming();
+    },
+
+    searchEvents(query) {
+      return eventRepository.search(validateSearchQuery(query));
     },
 
     async updateEvent(rawId, body) {
