@@ -57,7 +57,8 @@
     width: 20px;
     height: 20px;
     border-radius: 9999px;
-    background: var(--color-fog);
+    /* Notches show the surface behind the ticket; override --notch on dark backgrounds. */
+    background: var(--notch, var(--color-fog));
   }
   .perforation::before {
     top: -11px;
