@@ -1,10 +1,16 @@
 /**
  * Ticket booking use cases.
  *
- * Every flow runs in one database transaction and locks the event row first,
- * so the seat check and the seat update cannot interleave with another request.
+ * Every flow that changes seats runs in one database transaction and locks
+ * the rows it reads first, so checks and updates cannot interleave with
+ * another request.
  */
-const { ValidationError, NotFoundError } = require('../errors');
+const {
+  ValidationError,
+  NotFoundError,
+  ForbiddenError,
+  ConflictError,
+} = require('../errors');
 const { parseId } = require('../validation/eventValidator');
 const { validateTicketCount } = require('../validation/bookingValidator');
 
@@ -12,7 +18,12 @@ const { validateTicketCount } = require('../validation/bookingValidator');
 const hasStarted = (event, now = new Date()) => new Date(event.dateTime) <= now;
 
 /** Price in cents avoids floating point drift when multiplying money. */
-const totalPriceFor = (ticketPrice, tickets) => Math.round(ticketPrice * 100) * tickets / 100;
+const totalPriceFor = (ticketPrice, tickets) => (Math.round(ticketPrice * 100) * tickets) / 100;
+
+/** A booking can be cancelled while it is confirmed and its event has not started. */
+const isCancellable = (booking) => booking.status === 'confirmed' && !hasStarted(booking.event);
+
+const withCancelFlag = (booking) => ({ ...booking, canCancel: isCancellable(booking) });
 
 function createBookingService({ eventRepository, bookingRepository, runInTransaction }) {
   return {
@@ -39,10 +50,38 @@ function createBookingService({ eventRepository, bookingRepository, runInTransac
           { userId, eventId, tickets, totalPrice: totalPriceFor(event.ticketPrice, tickets) },
           tx,
         );
-        return { ...booking, event: updatedEvent };
+        return withCancelFlag({ ...booking, event: updatedEvent });
+      });
+    },
+
+    async listMyBookings(userId) {
+      const bookings = await bookingRepository.findByUser(userId);
+      return bookings.map(withCancelFlag);
+    },
+
+    async cancelBooking(userId, rawBookingId) {
+      const bookingId = parseId(rawBookingId, 'Booking id');
+
+      return runInTransaction(async (tx) => {
+        const booking = await bookingRepository.findByIdForUpdate(bookingId, tx);
+        if (!booking) throw new NotFoundError('Booking not found');
+
+        if (booking.userId !== userId) {
+          throw new ForbiddenError('You can only cancel your own bookings');
+        }
+        if (booking.status === 'cancelled') {
+          throw new ConflictError('This booking has already been cancelled');
+        }
+        if (hasStarted(booking.event)) {
+          throw new ValidationError('Bookings cannot be cancelled after the event has started');
+        }
+
+        const cancelled = await bookingRepository.markCancelled(bookingId, tx);
+        await eventRepository.changeSeats(booking.eventId, booking.tickets, tx);
+        return withCancelFlag({ ...cancelled, event: booking.event });
       });
     },
   };
 }
 
-module.exports = { createBookingService, hasStarted, totalPriceFor };
+module.exports = { createBookingService, hasStarted, totalPriceFor, isCancellable };

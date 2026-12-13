@@ -19,6 +19,7 @@ const { createAuthService } = require('./services/authService');
 const { createEventService } = require('./services/eventService');
 const { createAuthRouter } = require('./routes/authRoutes');
 const { createEventRouter } = require('./routes/eventRoutes');
+const { createBookingRouter } = require('./routes/bookingRoutes');
 
 /** Composition root: builds every repository and service once and wires them together. */
 function buildDependencies(pool) {
@@ -48,6 +49,7 @@ function createApp({ pool }) {
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
   app.use('/api/auth', createAuthRouter(deps));
   app.use('/api/events', createEventRouter(deps));
+  app.use('/api/bookings', createBookingRouter(deps));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
