@@ -87,6 +87,26 @@ function createEventRepository(pool) {
       return toEvent(rows[0]) || null;
     },
 
+    /**
+     * Reads an event and locks its row until the surrounding transaction ends,
+     * so concurrent bookings of the same event are serialised.
+     */
+    async findByIdForUpdate(id, db) {
+      const { rows } = await db.query('SELECT * FROM events WHERE id = $1 FOR UPDATE', [id]);
+      return toEvent(rows[0]) || null;
+    },
+
+    /** Adds `delta` (may be negative) to seats_available; returns the updated event or null. */
+    async changeSeats(id, delta, db = pool) {
+      const { rows } = await db.query(
+        `UPDATE events SET seats_available = seats_available + $2, updated_at = NOW()
+         WHERE id = $1
+         RETURNING *`,
+        [id, delta],
+      );
+      return toEvent(rows[0]) || null;
+    },
+
     /** Updates only the given fields; returns null when the event does not exist. */
     async update(id, changes) {
       const fields = Object.keys(changes);

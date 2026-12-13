@@ -17,11 +17,12 @@ let userCounter = 0;
 /** Inserts a user and returns it together with a ready-to-use auth header. */
 async function createUser(pool, { role = 'user', name, email } = {}) {
   userCounter += 1;
+  const n = userCounter; // captured before awaiting so parallel calls stay unique
   const passwordHash = await bcrypt.hash('password123', 4);
   const { rows } = await pool.query(
     `INSERT INTO users (name, email, password_hash, role)
      VALUES ($1, $2, $3, $4) RETURNING id, name, email, role`,
-    [name || `User ${userCounter}`, email || `user${userCounter}@test.io`, passwordHash, role],
+    [name || `User ${n}`, email || `user${n}@test.io`, passwordHash, role],
   );
   const user = rows[0];
   return { ...user, auth: `Bearer ${tokens.issue(user)}` };

@@ -2,7 +2,7 @@
 const { Router } = require('express');
 const { requireAdmin } = require('../middleware/auth');
 
-function createEventRouter({ eventService, authenticate }) {
+function createEventRouter({ eventService, bookingService, authenticate }) {
   const router = Router();
   router.use(authenticate);
 
@@ -25,6 +25,14 @@ function createEventRouter({ eventService, authenticate }) {
   router.delete('/:id', requireAdmin, async (req, res) => {
     await eventService.deleteEvent(req.params.id);
     res.status(204).end();
+  });
+
+  router.post('/:id/book', async (req, res) => {
+    res.status(201).json(await bookingService.bookTickets(req.user.id, req.params.id, req.body));
+  });
+
+  router.post('/:id/add-seats', requireAdmin, async (req, res) => {
+    res.json(await eventService.addSeats(req.params.id, req.body));
   });
 
   return router;

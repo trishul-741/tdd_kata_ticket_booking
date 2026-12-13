@@ -8,6 +8,7 @@ const {
   validateSearchQuery,
   parseId,
 } = require('../validation/eventValidator');
+const { validateSeatCount } = require('../validation/bookingValidator');
 
 const UNIQUE_VIOLATION = '23505';
 
@@ -42,6 +43,14 @@ function createEventService({ eventRepository }) {
       const id = parseId(rawId, 'Event id');
       const changes = validateEventUpdate(body);
       const updated = await guardUniqueCode(changes.code, () => eventRepository.update(id, changes));
+      if (!updated) throw new NotFoundError('Event not found');
+      return updated;
+    },
+
+    async addSeats(rawId, body) {
+      const id = parseId(rawId, 'Event id');
+      const seats = validateSeatCount(body);
+      const updated = await eventRepository.changeSeats(id, seats);
       if (!updated) throw new NotFoundError('Event not found');
       return updated;
     },

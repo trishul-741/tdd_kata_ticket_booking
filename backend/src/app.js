@@ -11,7 +11,10 @@ const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 const { createAuthenticate } = require('./middleware/auth');
 const { createUserRepository } = require('./repositories/userRepository');
 const { createEventRepository } = require('./repositories/eventRepository');
+const { createBookingRepository } = require('./repositories/bookingRepository');
+const { withTransaction } = require('./db');
 const { createTokenService } = require('./services/tokenService');
+const { createBookingService } = require('./services/bookingService');
 const { createAuthService } = require('./services/authService');
 const { createEventService } = require('./services/eventService');
 const { createAuthRouter } = require('./routes/authRoutes');
@@ -22,11 +25,15 @@ function buildDependencies(pool) {
   const userRepository = createUserRepository(pool);
   const eventRepository = createEventRepository(pool);
 
+  const bookingRepository = createBookingRepository(pool);
+  const runInTransaction = (work) => withTransaction(pool, work);
+
   const tokenService = createTokenService(config.jwt);
   return {
     authenticate: createAuthenticate(tokenService),
     authService: createAuthService({ userRepository, tokenService }),
     eventService: createEventService({ eventRepository }),
+    bookingService: createBookingService({ eventRepository, bookingRepository, runInTransaction }),
   };
 }
 
