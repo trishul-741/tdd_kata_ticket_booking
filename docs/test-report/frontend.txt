@@ -1,0 +1,125 @@
+
+ RUN  v4.1.12 F:/Hackathon/Incubyte/frontend
+      Coverage enabled with v8
+
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > lists upcoming events with their count 562ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > shows a retry option when events fail to load 211ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > searches with the chosen filters 319ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > books tickets and updates the seats left 407ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > hides admin tools from regular users 94ms
+ ✓ src/components/SearchFilters.test.jsx > SearchFilters > searches with every filter that was filled in 1720ms
+ ✓ src/components/SearchFilters.test.jsx > SearchFilters > clears all filters and searches again 235ms
+ ✓ src/components/SearchFilters.test.jsx > SearchFilters > warns about an inverted price range instead of searching 286ms
+ ✓ src/components/EventFormDialog.test.jsx > EventFormDialog > creates an event from the form values 2098ms
+ ✓ src/components/EventFormDialog.test.jsx > EventFormDialog > pre-fills the form when editing and saves changes 326ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > as an admin > adds an event 1378ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > as an admin > adds seats to an event 354ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > as an admin > deletes an event after confirmation 375ms
+ ✓ src/components/EventFormDialog.test.jsx > EventFormDialog > shows server errors next to the matching fields 1517ms
+ ✓ src/components/EventFormDialog.test.jsx > EventFormDialog > shows field-level validation details from the server 1018ms
+ ✓ src/pages/LoginPage.test.jsx > LoginPage > signs in and goes to the events page 1084ms
+ ✓ src/pages/LoginPage.test.jsx > LoginPage > shows the error when credentials are wrong 689ms
+ ✓ src/pages/LoginPage.test.jsx > LoginPage > links to registration 56ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > starts at one ticket with its total 542ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > updates the total as tickets are added, up to the seats available 224ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > never goes below one ticket 61ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > confirms with the chosen ticket count 187ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > shows the server error and stays open when booking fails 120ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > closes on Escape 72ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > lists the user’s bookings 605ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > invites the user to browse events when there are no bookings 71ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > cancels a booking after confirmation 304ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > keeps the booking and shows why when cancelling fails 225ms
+ ✓ src/components/EventTicket.test.jsx > EventTicket > shows the event details 493ms
+ ✓ src/components/EventTicket.test.jsx > EventTicket > calls onBook with the event when Book is pressed 149ms
+ ✓ src/components/EventTicket.test.jsx > EventTicket > disables booking when the event is sold out 34ms
+ ✓ src/components/EventTicket.test.jsx > EventTicket > disables booking when the event has already started 36ms
+ ✓ src/components/EventTicket.test.jsx > EventTicket > uses singular wording for the last seat 14ms
+ ✓ src/components/EventTicket.test.jsx > EventTicket > hides admin actions from regular users 29ms
+ ✓ src/components/EventTicket.test.jsx > EventTicket > offers edit, add seats and delete to admins 235ms
+ ✓ src/components/AddSeatsDialog.test.jsx > AddSeatsDialog > adds the requested number of seats 781ms
+ ✓ src/components/AddSeatsDialog.test.jsx > AddSeatsDialog > rejects anything that is not a whole number of at least 1 201ms
+ ✓ src/components/BookingStub.test.jsx > BookingStub > shows what was booked and what it cost 452ms
+ ✓ src/components/BookingStub.test.jsx > BookingStub > lets the user cancel a booking that can still be cancelled 118ms
+ ✓ src/components/BookingStub.test.jsx > BookingStub > has no cancel button for a cancelled booking and marks it void 16ms
+ ✓ src/components/BookingStub.test.jsx > BookingStub > explains why a past booking cannot be cancelled 14ms
+ ✓ src/components/RequireAuth.test.jsx > RequireAuth > sends visitors who are not logged in to the login page 119ms
+ ✓ src/components/RequireAuth.test.jsx > RequireAuth > shows the page to logged-in users 8ms
+ ✓ src/components/RequireAuth.test.jsx > RequireAuth > keeps admin-only pages from regular users 10ms
+ ✓ src/components/RequireAuth.test.jsx > RequireAuth > lets admins into admin-only pages 8ms
+ ✓ src/context/AuthContext.test.jsx > AuthContext > starts signed out 94ms
+ ✓ src/context/AuthContext.test.jsx > AuthContext > stores the session on sign in and exposes admin status 17ms
+ ✓ src/context/AuthContext.test.jsx > AuthContext > restores a saved session after a reload 4ms
+ ✓ src/context/AuthContext.test.jsx > AuthContext > clears everything on sign out 7ms
+ ✓ src/context/AuthContext.test.jsx > AuthContext > ignores a corrupted saved session 6ms
+ ✓ src/api/client.test.js > api client > sends JSON with the bearer token and returns the parsed body 9ms
+ ✓ src/api/client.test.js > api client > omits the Authorization header when logged out 3ms
+ ✓ src/api/client.test.js > api client > returns null for 204 No Content 2ms
+ ✓ src/api/client.test.js > api client > throws an ApiError carrying the server message, status and details 1ms
+ ✓ src/api/client.test.js > api client > notifies onUnauthorized when the server answers 401 3ms
+ ✓ src/api/client.test.js > api client > reports network failures in plain words 1ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > login calls () => api.login({
+					email: "a@b.co",
+					password: "p"
+				}) POST 1ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > register calls () => api.register({ name: "A" }) POST 1ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > listEvents calls () => api.listEvents() GET 0ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > searchEvents calls () => api.searchEvents({ category: "sports" }) GET 1ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > createEvent calls () => api.createEvent({ name: "E" }) POST 0ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > updateEvent calls () => api.updateEvent(3, { name: "E" }) PUT 0ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > deleteEvent calls () => api.deleteEvent(3) DELETE 0ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > addSeats calls () => api.addSeats(3, 20) POST 0ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > bookTickets calls () => api.bookTickets(3, 2) POST 0ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > myBookings calls () => api.myBookings() GET 0ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > cancelBooking calls () => api.cancelBooking(8) POST 0ms
+ ✓ src/api/client.test.js > api client > endpoint helpers > sends the ticket and seat counts in the expected shape 0ms
+ ✓ src/lib/eventRules.test.js > hasStarted > is false for a future event 5ms
+ ✓ src/lib/eventRules.test.js > hasStarted > is true once the start time is reached 0ms
+ ✓ src/lib/eventRules.test.js > bookingAvailability > allows booking a future event with seats 1ms
+ ✓ src/lib/eventRules.test.js > bookingAvailability > blocks a sold-out event 0ms
+ ✓ src/lib/eventRules.test.js > bookingAvailability > blocks an event that has started, even with seats left 0ms
+ ✓ src/lib/eventRules.test.js > ticketLimit > caps the selectable tickets at 10 per booking 0ms
+ ✓ src/lib/eventRules.test.js > ticketLimit > never offers more than the seats available 0ms
+ ✓ src/lib/eventRules.test.js > formatPrice > formats rupees without unnecessary decimals 1ms
+ ✓ src/lib/eventRules.test.js > formatPrice > keeps paise when present 0ms
+ ✓ src/lib/eventRules.test.js > formatPrice > labels zero as free 0ms
+ ✓ src/lib/eventRules.test.js > toQueryString > drops empty values and encodes the rest 1ms
+ ✓ src/lib/eventRules.test.js > toQueryString > returns an empty string when nothing is set 0ms
+
+ Test Files  13 passed (13)
+      Tests  80 passed (80)
+   Start at  14:53:15
+   Duration  32.98s (transform 816ms, setup 10.71s, import 3.66s, tests 18.13s, environment 50.99s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   92.83 |    89.02 |   89.62 |   93.99 |                   
+ api               |   94.28 |    84.21 |   83.33 |   96.77 |                   
+  client.js        |   94.28 |    84.21 |   83.33 |   96.77 | 22                
+ components        |   95.73 |    94.73 |   92.72 |    96.4 |                   
+  ...atsDialog.jsx |    87.5 |      100 |     100 |    87.5 | 23-24             
+  ...ingDialog.jsx |      90 |      100 |      75 |   94.11 | 41                
+  BookingStub.jsx  |     100 |    94.44 |     100 |     100 | 34                
+  Logo.jsx         |     100 |    66.66 |     100 |     100 | 6                 
+  Modal.jsx        |     100 |       80 |     100 |     100 | 27                
+  ...chFilters.jsx |   91.17 |     87.5 |   81.81 |    92.3 | 25,89             
+ context           |   76.66 |    71.42 |      70 |   82.14 |                   
+  ApiContext.jsx   |      40 |       25 |      25 |   44.44 | 13-26             
+  AuthContext.jsx  |      95 |       90 |     100 |     100 | 47                
+ hooks             |   83.33 |      100 |   66.66 |     100 |                   
+  useNotice.js     |   83.33 |      100 |   66.66 |     100 |                   
+ lib               |     100 |    94.73 |     100 |     100 |                   
+  categories.js    |     100 |       50 |     100 |     100 | 14                
+ pages             |   90.26 |    81.25 |   91.66 |   90.72 |                   
+  EventsPage.jsx   |    90.9 |    78.57 |   95.23 |   92.85 | 87-90             
+  ...kingsPage.jsx |   81.48 |    81.25 |      80 |   79.16 | 23-24,58-59,94    
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 92.83% ( 363/391 )
+Branches     : 89.02% ( 211/237 )
+Functions    : 89.62% ( 121/135 )
+Lines        : 93.99% ( 313/333 )
+================================================================================
