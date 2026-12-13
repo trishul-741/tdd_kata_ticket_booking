@@ -8,29 +8,39 @@ const express = require('express');
 const cors = require('cors');
 const config = require('./config');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const { createAuthenticate } = require('./middleware/auth');
 const { createUserRepository } = require('./repositories/userRepository');
+const { createEventRepository } = require('./repositories/eventRepository');
 const { createTokenService } = require('./services/tokenService');
 const { createAuthService } = require('./services/authService');
+const { createEventService } = require('./services/eventService');
 const { createAuthRouter } = require('./routes/authRoutes');
+const { createEventRouter } = require('./routes/eventRoutes');
 
 /** Composition root: builds every repository and service once and wires them together. */
-function buildServices(pool) {
+function buildDependencies(pool) {
   const userRepository = createUserRepository(pool);
+  const eventRepository = createEventRepository(pool);
+
   const tokenService = createTokenService(config.jwt);
-  const authService = createAuthService({ userRepository, tokenService });
-  return { tokenService, authService };
+  return {
+    authenticate: createAuthenticate(tokenService),
+    authService: createAuthService({ userRepository, tokenService }),
+    eventService: createEventService({ eventRepository }),
+  };
 }
 
 function createApp({ pool }) {
   if (!pool) throw new Error('createApp requires a database pool');
-  const services = buildServices(pool);
+  const deps = buildDependencies(pool);
 
   const app = express();
   app.use(cors({ origin: config.corsOrigin }));
   app.use(express.json());
 
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
-  app.use('/api/auth', createAuthRouter(services));
+  app.use('/api/auth', createAuthRouter(deps));
+  app.use('/api/events', createEventRouter(deps));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
