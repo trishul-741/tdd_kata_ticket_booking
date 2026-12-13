@@ -65,23 +65,27 @@
   .perforation::after {
     bottom: -11px;
   }
+}
 
-  .field {
-    @apply w-full rounded-md border border-line bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60
-      focus:border-ink focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-ink/15;
-  }
+/* Reusable control styles (declared as utilities so they can be composed with @apply). */
+@utility field {
+  @apply w-full rounded-md border border-line bg-white px-3 py-2 text-ink placeholder:text-ink-soft/60
+    focus:border-ink focus:ring-2 focus:ring-ink/15 focus:outline-none;
+}
 
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors
-      disabled:cursor-not-allowed disabled:opacity-45;
-  }
-  .btn-primary {
-    @apply btn bg-signal text-white hover:bg-signal-dark;
-  }
-  .btn-quiet {
-    @apply btn border border-line bg-white text-ink hover:border-ink;
-  }
-  .btn-danger {
-    @apply btn border border-signal/40 bg-white text-signal-dark hover:bg-signal hover:text-white;
-  }
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors
+    disabled:cursor-not-allowed disabled:opacity-45;
+}
+
+@utility btn-primary {
+  @apply btn bg-signal text-white hover:bg-signal-dark;
+}
+
+@utility btn-quiet {
+  @apply btn border border-line bg-white text-ink hover:border-ink;
+}
+
+@utility btn-danger {
+  @apply btn border border-signal/40 bg-white text-signal-dark hover:bg-signal hover:text-white;
 }
